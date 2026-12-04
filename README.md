@@ -18,6 +18,7 @@
 - 仿真引擎无关的 Sim2Real 迭代与对齐检查（支持 MuJoCo、Isaac Sim/Lab、Genesis、Sapien/ManiSkill、Newton、Gazebo 或自研引擎）。
 - 六层分离的运动规划与逆解设计（[po-motion-planning](skills/po-motion-planning/SKILL.md)），从全局规划到时间参数化各司其职，避免把所有问题塞进同一个求解器。
 - Python 与 ROS 2 实时控制防阻塞架构（[po-robot-arch](skills/po-robot-arch/SKILL.md)）：把推理、感知、录包与控制循环做进程隔离，纯 Python 提供按目录隔离与 AST 导入检查，ROS 2 优先独立节点与标准消息。
+- 机器人分层网络排障与边解决边说明（[po-network](skills/po-network/SKILL.md)）：覆盖桌面端 Codex 代理与 Clash/Mihomo TUN 冲突、多网卡机器人以太网路由、ROS 2 DDS/Docker 发现、高码率 UDP 丢包与时钟同步、SSH 隧道与组网 VPN。
 - 策略（VLA / Diffusion / RL）在重训之前先做视角/输入消融与线性探针定位瓶颈。
 - 结构化故障日志：必须带底层设备错误码、序列号或接口、代码位置（`file:line`）、状态阶段与单调时钟，禁止吞异常。
 

@@ -20,7 +20,7 @@ If the robot is moving in an unexpected way, say this first: the operator at the
 | Station hardware | [transport](references/new-member-onboarding.md#hardware-and-transport), `bringup-preflight` | L3 |
 | Calibration scope | [calibration](references/new-member-onboarding.md#calibration-scope), `frames-and-calibration` | L0, L1, L3, L3c |
 | Lab tool pointers | [tools](references/new-member-onboarding.md#dev-workflow-and-tools), `bringup-preflight` | L3 |
-| Proxy, LAN, DDS, mesh VPN | [network](references/new-member-onboarding.md#network-proxy-and-remote), `bringup-preflight` | L3 |
+| Proxy, LAN, DDS, mesh VPN | [po-network](../po-network/SKILL.md), `bringup-preflight` | L3 / dev host |
 | Reboot, rewire, or swap | `bringup-preflight` | L3 |
 | Wrong camera or SDK down | `bringup-preflight` | L3 |
 | Node fails or messages lost | `integration-gate` | L1 |
@@ -78,4 +78,4 @@ MuJoCo vs MJWarp or MJX: [`mujoco-parity`](https://github.com/google-deepmind/mu
 
 ## Skills
 
-[po-robot-arch](../po-robot-arch/SKILL.md), [po-motion-planning](../po-motion-planning/SKILL.md), [po-jiayou](../po-jiayou/SKILL.md), [postack-iteration](../postack-iteration/SKILL.md), [postack-sim2real-iteration](../postack-sim2real-iteration/SKILL.md), [postack-workspace-calibration](../postack-workspace-calibration/SKILL.md), [postack-mujoco-python](../postack-mujoco-python/SKILL.md), [postack-mujoco-spec-editing](../postack-mujoco-spec-editing/SKILL.md).
+[po-robot-arch](../po-robot-arch/SKILL.md), [po-motion-planning](../po-motion-planning/SKILL.md), [po-network](../po-network/SKILL.md), [po-jiayou](../po-jiayou/SKILL.md), [postack-iteration](../postack-iteration/SKILL.md), [postack-sim2real-iteration](../postack-sim2real-iteration/SKILL.md), [postack-workspace-calibration](../postack-workspace-calibration/SKILL.md), [postack-mujoco-python](../postack-mujoco-python/SKILL.md), [postack-mujoco-spec-editing](../postack-mujoco-spec-editing/SKILL.md).

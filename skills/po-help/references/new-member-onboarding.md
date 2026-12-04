@@ -38,4 +38,6 @@ Clash TUN forces traffic through a virtual NIC. Fake-ip answers DNS inside the p
 
 Tailscale, ZeroTier, and EasyTier reach a lab host from another site. Exclude the mesh range from TUN, and keep mesh DNS off robot names. Keep the mesh off the robot LAN.
 
+Next: [po-network](../../po-network/SKILL.md) for layered, solve-and-explain diagnosis of desktop proxy vs Clash TUN, multi-NIC robot Ethernet, ROS 2 DDS, Docker, UDP drops, clocks, and mesh VPNs.
+
 Tools: [Mihomo](https://github.com/MetaCubeX/mihomo), [Tailscale](https://tailscale.com/kb/), [ZeroTier](https://docs.zerotier.com/), [EasyTier](https://github.com/EasyTier/EasyTier).

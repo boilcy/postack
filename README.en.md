@@ -18,6 +18,7 @@ What it covers:
 - Sim-to-real iteration and parity that work with any simulator: MuJoCo, Isaac Sim or Isaac Lab, Genesis, Sapien or ManiSkill, Newton, Gazebo, or a custom engine.
 - Motion planning and IK split into six layers, from global planning down to retiming, so no single solver carries them all.
 - Python and ROS 2 apps ([po-robot-arch](skills/po-robot-arch/SKILL.md)) keep real-time control off the process that runs inference, perception, or recording. Plain Python uses one directory per process and an AST import check. ROS 2 uses separate executables and prefers standard messages.
+- Layered robotics networking diagnosis ([po-network](skills/po-network/SKILL.md)) with a solve-and-explain workflow covering desktop Codex proxy vs Clash/Mihomo TUN, multi-NIC robot Ethernet routing, ROS 2 DDS and Docker discovery, high-rate UDP drops and clock sync, SSH tunnels, and mesh VPNs.
 - Probing a learned policy (VLA, diffusion, RL) with view and input ablations and linear probes before retraining it.
 - Structured failure logs that carry the native device code, serial or interface, code origin, state phase, and a monotonic tick, with no swallowed exceptions.
 

@@ -111,12 +111,13 @@ Read the leaf skill in full for any principle you apply, and name it in the repl
 
 ## Skills
 
-`po-motion-planning`, `po-robot-arch`, and `po-jiayou` are original MIT-licensed work. The `postack-*` skills are vendored from the robotics plugin under Apache 2.0, renamed with a `postack-` prefix so they coexist with an installed copy. Attribution is in [`references/licenses/NOTICE.md`](references/licenses/NOTICE.md).
+`po-motion-planning`, `po-robot-arch`, `po-network`, and `po-jiayou` are original MIT-licensed work. The `postack-*` skills are vendored from the robotics plugin under Apache 2.0, renamed with a `postack-` prefix so they coexist with an installed copy. Attribution is in [`references/licenses/NOTICE.md`](references/licenses/NOTICE.md).
 
 | Skill | Use for |
 |---|---|
 | [po-motion-planning](../po-motion-planning/SKILL.md) | six-layer motion stack design, MoveIt vs modular libraries, differential IK from SVD to QP, and real-robot trajectory triage; hardware gates stay in motion-stack-and-ik and motion-gate |
 | [po-robot-arch](../po-robot-arch/SKILL.md) | control-loop blocking for plain Python and ROS 2: process and container layout, executors, standard messages, and dependency checks; the stall gate stays in multiprocess-architecture |
+| [po-network](../po-network/SKILL.md) | layered robotics networking diagnosis with solve-and-explain repair: desktop Codex proxy vs Clash TUN, multi-NIC robot Ethernet, ROS 2 DDS and Docker, UDP drops, clocks, SSH tunnels, and mesh VPNs |
 | [po-jiayou](../po-jiayou/SKILL.md) | end-of-session reflection with no prompt needed: triage friction into meta, task, and device levels, then open a validated PR or Issue to postack |
 | [postack-iteration](../postack-iteration/SKILL.md) | staged execution of a robot task, one script per stage, with rollout video review |
 | [postack-sim2real-iteration](../postack-sim2real-iteration/SKILL.md) | simulator-agnostic controller iteration (MuJoCo, Isaac, Genesis, Sapien, Newton, Gazebo, or custom) with goal audits, deterministic forks, and paired same-seed comparison |
