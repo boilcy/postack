@@ -1,4 +1,5 @@
 .agents/
+_ref/
 todo.md
 decisions.tsv
 .audit/
