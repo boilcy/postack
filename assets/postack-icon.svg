@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+<title id="title">postack / Precision Po-Bot</title>
+<path fill="#D93829" d="M96 52 A32 32 0 1 1 160 52 A32 32 0 1 1 96 52 Z M112 52 A16 16 0 1 0 144 52 A16 16 0 1 0 112 52 Z"/>
+<path fill="#D93829" fill-rule="evenodd" d="M116 76 H140 V100 H176 A48 48 0 0 1 224 148 V184 A36 36 0 0 1 188 220 H68 A36 36 0 0 1 32 184 V148 A48 48 0 0 1 80 100 H116 Z M80 140 A16 16 0 0 0 64 156 A16 16 0 0 0 80 172 H176 A16 16 0 0 0 192 156 A16 16 0 0 0 176 140 Z"/>
+</svg>

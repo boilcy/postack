@@ -1,0 +1,12 @@
+{
+  "postack-routing": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "./hooks/session-start.sh agy",
+        "timeout": 30
+      }
+    ]
+  }
+}

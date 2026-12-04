@@ -1,0 +1,16 @@
+{
+  "name": "postack",
+  "owner": {
+    "name": "postack team"
+  },
+  "metadata": {
+    "description": "Deploy-safety playbooks, principles, and routing for agents that touch physical robots."
+  },
+  "plugins": [
+    {
+      "name": "postack",
+      "source": "./",
+      "description": "Deploy-safety playbooks, principles, and routing for agents that touch physical robots."
+    }
+  ]
+}

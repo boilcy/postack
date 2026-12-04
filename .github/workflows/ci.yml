@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Syntax checks
+        run: npm run check
+
+      - name: Validate JSON files
+        run: node -e 'const fs = require("node:fs"); for (const f of ["package.json", "hooks.json", "hooks/hooks.json", "hooks/codex-hooks.json", "models.json", ".antigravity-plugin/plugin.json", ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", ".codex-plugin/plugin.json"]) JSON.parse(fs.readFileSync(f, "utf8"));'
+
+      - name: Session hook smoke check
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+          HOME="$tmp" ./hooks/session-start.sh agy | node -e 'const s = require("node:fs").readFileSync(0, "utf8"); JSON.parse(s); if (!s.includes("po-mode")) process.exit(1);'
+          HOME="$tmp" ./hooks/session-start.sh claude | grep -q "po-mode"
+          HOME="$tmp" ./hooks/session-start.sh codex | grep -q "po-mode"
+          [ "$(HOME="$tmp" POSTACK_SESSION_HOOK=off ./hooks/session-start.sh agy)" = "{}" ]
+
+      - name: Privacy and secret scan
+        run: |
+          node -e '
+            const { execFileSync } = require("node:child_process"), fs = require("node:fs"), { isIP } = require("node:net");
+            const pats = [
+              /https?:\/\/[^\s/]*(?:feishu|larksuite|lark)[^\s/]*/i,
+              /(?:\/home\/|\/Users\/|[A-Z]:\\Users\\)/i,
+              /\b(?:AKIA[A-Z0-9]{8,}|ghp_\w+|github_pat_\w+|sk-[\w-]+|xox[bp]-[\w-]+)|-----BEGIN/,
+              /\b[\w.-]+\.(?:internal|corp|lan|local)\b/i,
+            ];
+            const ipRe = /\b(?:\d{1,3}\.){3}\d{1,3}\b/g, okIp = /^(?:0\.0\.0\.0|127\.0\.0\.1|192\.0\.2\.\d+|198\.51\.100\.\d+|203\.0\.113\.\d+)$/;
+            const bad = [];
+            for (const f of execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" }).split("\0").filter(Boolean)) {
+              if (f === ".github/workflows/ci.yml" || /\.(?:png|jpe?g|gif|ico|woff2?|zip)$/i.test(f)) continue;
+              const text = fs.readFileSync(f, "utf8");
+              if (text.includes("\0")) continue;
+              text.split("\n").forEach((line, i) => {
+                if (pats.some(p => p.test(line))) bad.push(`${f}:${i + 1}: matched privacy/secret pattern`);
+                for (const m of line.matchAll(ipRe)) if (isIP(m[0]) === 4 && !okIp.test(m[0])) bad.push(`${f}:${i + 1}: non-doc IPv4`);
+              });
+            }
+            if (bad.length) { console.error(bad.join("\n")); process.exit(1); }
+          '

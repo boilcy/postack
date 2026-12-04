@@ -1,0 +1,16 @@
+# Hardware and middleware pitfalls
+
+Recurring failure modes at the process, transport, device, and driver layers. Each row names the archetype, what it breaks, and the check that catches it. Thresholds come from the station profile, never from this sheet.
+
+| Failure mode | What breaks | Check |
+|---|---|---|
+| Mock ABI drift from the real vendor binary | A mock exposes a property where the shipped library has a method, or resets state the device keeps; the driver passes every unit test and dies seconds into the first live run | One test imports the real binary and asserts every attribute, signature, and side effect the wrapper touches |
+| DDS QoS or late-subscriber mismatch | Reliable subscriber on a best-effort publisher drops every message live; a one-shot publish before discovery matches loses the first ticks | Real launch, real DDS, fake hardware on an isolated domain; wait for matched subscriber count before the first command |
+| Exclusive device lock or shared-manager teardown | A background process holds the bus or device lock, so the driver exits; a failed connect calls disconnect on a shared manager and kills another live device | Preflight lists lock holders per device; teardown touches only handles this process opened |
+| Device enumeration by order instead of identity | After a reboot or replug, a bus interface is missing or a camera binds to the wrong unit | Bind every device by serial through udev or vendor ID; preflight asserts each expected interface and serial exists |
+| Live process piped through `\| tee` | Ctrl-C kills the pipe reader, the next print raises a broken-pipe error, and safe homing aborts with the mechanism stranded | Log to a file from inside the process; never pipe a control or recovery process |
+| Unconfirmed disable or stop | Disable sent in an error state silently fails, or state is marked stopped before the device confirms it, so a retry is a no-op with motors enabled; a brakeless arm drops on disable | Confirm every transition with fresh advancing feedback; latch an unconfirmed disable; brakeless arms hold under power |
+| Swallowed exception or bare error string | A generic catch or a "connect failed" line drops the native code, device serial, and `file:line`, so a field failure cannot be diagnosed | Every failure log carries native code, device, code origin, state phase, and monotonic tick; lint for empty catches |
+| Blocking work in the bus process | Inference, perception, video encoding, or synchronous disk I/O in the bus process starves the receive thread through the GIL or blocking calls; the device drops offline | One OS process per subsystem, AST import-boundary check, typed non-blocking IPC with stale-timestamp checks |
+| Bus units or polarity leak past the driver | Raw ticks and normalized values mix, or open and close are inverted, and every caller compensates differently | The driver converts to documented SI or normalized units once; a bus probe confirms polarity against the vendor document |
+| Unreachable device reported as a protocol error | An unpowered switch or miswired subnet yields a misleading version or handshake error instead of "unreachable" | Preflight checks link, route, and reachability per device before any SDK handshake |

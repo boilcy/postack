@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "runtimes": {
+    "agy": {
+      "name": "Antigravity",
+      "strengths": [
+        "multimodal",
+        "video",
+        "long-running coordination"
+      ]
+    },
+    "claude": {
+      "name": "Claude Code",
+      "strengths": [
+        "coding",
+        "prose",
+        "judgment"
+      ]
+    },
+    "codex": {
+      "name": "Codex",
+      "strengths": [
+        "adversarial review",
+        "independent verification"
+      ]
+    }
+  },
+  "roles": [
+    {
+      "id": "chief",
+      "role": "Chief coordinator, ladder owner, operator contact",
+      "runtime": "agy",
+      "why": "multimodal; holds the run; reads video and images",
+      "start": "the coordinator session"
+    },
+    {
+      "id": "blind-video-review",
+      "role": "Blind video review (postack-blind-video-reviewer)",
+      "runtime": "agy",
+      "why": "needs video input; gets only frames or video, no code",
+      "start": "invoke_subagent read-only plugin agent"
+    },
+    {
+      "id": "authoring",
+      "role": "Authoring: playbooks, skills, drivers, controllers, adapters",
+      "runtime": "claude",
+      "why": "coding and prose",
+      "start": "orca orchestration worker-start --agent claude --worktree <wt>"
+    },
+    {
+      "id": "reflection",
+      "role": "Reflection: incident write-up, new principle, playbook update",
+      "runtime": "claude",
+      "why": "judgment and prose",
+      "start": "orca orchestration worker-start --agent claude --worktree <wt>"
+    },
+    {
+      "id": "defensive-verification",
+      "role": "Defensive verification: npm run check, plugin validation, fault-injection review, predicate audit (postack-deploy-auditor)",
+      "runtime": "codex",
+      "why": "adversarial and independent of the author",
+      "start": "orca orchestration worker-start --agent codex",
+      "fallback": "claude: a second session with no authoring context runs postack-deploy-auditor"
+    },
+    {
+      "id": "hardware-command",
+      "role": "Hardware-touching command (anything at L3 to L5)",
+      "runtime": "chief",
+      "why": "the operator holds the E-stop",
+      "start": "never delegated"
+    }
+  ]
+}
