@@ -1,6 +1,6 @@
 {
   "name": "postack",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "Agent plugin for safe robot bringup, sim2real, and deployment across Antigravity, Claude Code, and Codex.",
   "license": "MIT AND Apache-2.0",

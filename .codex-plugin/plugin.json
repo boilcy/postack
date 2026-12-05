@@ -1,7 +1,7 @@
 {
   "name": "postack",
   "displayName": "postack",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Deploy-safety playbooks, principles, and agent routing for work that touches physical robots: bringup, drivers, controllers, policies, calibration, sim2real, and field runs. Tool names resolve through skills/po-mode/references/codex-tools.md.",
   "author": {
     "name": "postack team"
