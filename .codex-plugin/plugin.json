@@ -14,7 +14,7 @@
   "interface": {
     "displayName": "postack",
     "shortDescription": "Gate every step from offline contract to live robot run with meta-level playbooks and curated pitfalls",
-    "longDescription": "postack routes robot work through a six-rung deploy ladder (L0 offline contract to L5 bounded takeover). Four meta-level laws set the worldview, fourteen playbooks gate the rungs, and three curated pitfall sheets list recurring failure modes from real stations. Six principles and a physical-robot safety rule back them. Codex runs the defensive verification role: validation, fault-injection review, and predicate audits.",
+    "longDescription": "postack routes robot work through a six-rung deploy ladder (L0 offline contract to L5 bounded takeover). Four meta-level laws set the worldview, fourteen playbooks gate the rungs, and three curated pitfall sheets list recurring failure modes from real stations. Six principles and a physical-robot safety rule back them. Codex runs the adversarial review role: read-only, high-recall issue discovery, fault-injection review, and predicate audits while the chief triages findings.",
     "developerName": "postack team",
     "category": "Developer Tools",
     "capabilities": ["Interactive", "Read", "Write"],

@@ -8,13 +8,13 @@ Use this table to choose which agent does each job. It lists the same roles as t
 | Blind video review (postack-blind-video-reviewer) | agy | needs video input; gets only frames or video, no code | `invoke_subagent` read-only plugin agent |
 | Authoring: playbooks, skills, drivers, controllers, adapters | claude | coding and prose | `orca orchestration worker-start --agent claude --worktree <wt>` |
 | Reflection: incident write-up, new principle, playbook update | claude | judgment and prose | `orca orchestration worker-start --agent claude --worktree <wt>` |
-| Defensive verification: npm run check, plugin validation, fault-injection review, predicate audit (postack-deploy-auditor) | codex | adversarial and independent of the author | `orca orchestration worker-start --agent codex` |
+| Adversarial review: read-only, high-recall issue discovery, fault-injection review, predicate audit (postack-deploy-auditor) | codex | adversarial and independent of the author; reports evidenced findings without editing while chief filters noise | `orca orchestration worker-start --agent codex` |
 | Hardware-touching command (anything at L3 to L5) | chief | the operator holds the E-stop | never delegated |
 
 ## Rules that never change
 
 1. **Hardware stays with the chief.** Only the chief runs a command at L3 to L5 that can move hardware, with the operator at the E-stop. This includes commands at L3 and L4 that should cause no motion. No sheet, task, or fallback changes this rule.
-2. **The author never checks its own work.** The checker must be a different session that did not write the change. The author's conclusion stays out of the checker's kickoff.
+2. **The author never checks its own work.** The reviewer must be a different session that did not write the change. The author's conclusion stays out of the reviewer's kickoff. The reviewer reports evidenced findings read-only and never edits files or expands scope; the chief triages and filters minor findings.
 3. **Every kickoff starts with the same line.** Use `Read <path>/worker.md before anything else.`, where `<path>` is the absolute path of the `po-mode` skill folder.
 4. **The blind reviewer sees only video or frames.** Do not give it code, logs, or the result you hope to see.
 5. **Each writer gets its own worktree.** Two agents never edit the same checkout.
@@ -37,7 +37,7 @@ If this table and `worker-start --help` disagree on a flag, follow the help.
 
 | Missing | Use instead |
 |---|---|
-| Codex, for verification | A second Claude session that did no authoring. Have it follow the postack-deploy-auditor agent file. |
+| Codex, for adversarial review | A second Claude session that did no authoring. Have it follow the postack-deploy-auditor agent file. |
 | Claude, for authoring or reflection | Codex writes. A session that did not write the change, in any other runtime, checks it. |
 | Antigravity, for blind video review | Any runtime that can view frames, in a new session that gets only frames. If none can, a person reviews. |
 | Antigravity, as chief | Any runtime with the operator present. Only one session is chief at a time. |

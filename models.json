@@ -21,7 +21,7 @@
       "name": "Codex",
       "strengths": [
         "adversarial review",
-        "independent verification"
+        "high-recall defect discovery"
       ]
     }
   },
@@ -55,10 +55,10 @@
       "start": "orca orchestration worker-start --agent claude --worktree <wt>"
     },
     {
-      "id": "defensive-verification",
-      "role": "Defensive verification: npm run check, plugin validation, fault-injection review, predicate audit (postack-deploy-auditor)",
+      "id": "adversarial-review",
+      "role": "Adversarial review: read-only, high-recall issue discovery, fault-injection review, predicate audit (postack-deploy-auditor)",
       "runtime": "codex",
-      "why": "adversarial and independent of the author",
+      "why": "adversarial and independent of the author; reports evidenced findings without editing while chief filters noise",
       "start": "orca orchestration worker-start --agent codex",
       "fallback": "claude: a second session with no authoring context runs postack-deploy-auditor"
     },

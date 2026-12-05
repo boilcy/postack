@@ -32,7 +32,7 @@ These skills use Claude Code tool names (`Skill`, `Agent`, `AskUserQuestion`). O
 - Every driver, controller, bringup, or app edit logs failures with the native SDK or device code, device serial or interface, code origin (`file:line` and function), state phase, and a monotonic tick or epoch. No exception is swallowed, and the RT thread never blocks on a log write. See `principle-logs-carry-origin-and-device`.
 - Anchor sim and bench thresholds, heights, tares, skews, and budgets to station measurements without relaxing vendor physical limits.
 - Latch physical hazards until an explicit operator `release` (clamp and log nuisances), and keep one process and one lease per bus or actuator.
-- The author of a change never audits it. Verification goes to the defensive-verification role in [`references/routing.md`](references/routing.md).
+- The author of a change never audits it. Review goes to the adversarial-review role in [`references/routing.md`](references/routing.md), which reports evidenced findings read-only while the chief filters noise.
 
 ## Deploy ladder
 
@@ -129,7 +129,7 @@ Read the leaf skill in full for any principle you apply, and name it in the repl
 
 ## Agent routing
 
-Roles and their default runtimes live in [`references/routing.md`](references/routing.md), mirrored in the plugin's `models.json`. In short: Antigravity holds the chief role and blind video review, Claude authors and reflects, Codex verifies. The sheet can override any row. Hardware-touching commands stay with the chief.
+Roles and their default runtimes live in [`references/routing.md`](references/routing.md), mirrored in the plugin's `models.json`. In short: Antigravity holds the chief role and blind video review, Claude authors and reflects, Codex runs adversarial review (read-only issue discovery; chief filters noise). The sheet can override any row. Hardware-touching commands stay with the chief.
 
 Hand a worker the goal, the rung, the playbook path, and the files it owns. Give a reviewer the artifact, never the author's conclusion. The blind video reviewer gets only frames or video.
 

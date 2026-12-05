@@ -43,7 +43,7 @@ Use `AskUserQuestion`.
 | `blind-video-review` | `agy`, `claude`, `codex` | `agy` |
 | `authoring` | `agy`, `claude`, `codex` | `claude` |
 | `reflection` | `agy`, `claude`, `codex` | `claude` |
-| `defensive-verification` | `agy`, `claude`, `codex` | `codex` |
+| `adversarial-review` | `agy`, `claude`, `codex` | `codex` |
 
 The keys are the role `id` values in the plugin's `models.json`. There is no key for hardware commands. They always stay with the chief, and the operator must be present.
 
@@ -60,7 +60,7 @@ Show the final text before you save it. Use one `key: value` per line, with no b
 
 session hook: on
 authoring: claude
-defensive-verification: codex
+adversarial-review: codex
 ```
 
 Save the file as UTF-8. Then run the reader again and check that each line comes back unchanged.
